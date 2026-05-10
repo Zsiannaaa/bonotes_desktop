@@ -4,9 +4,9 @@
   "version": "0.1.0",
   "identifier": "com.bonotes.desktop",
   "build": {
-    "beforeDevCommand": "",
+    "beforeDevCommand": "powershell -ExecutionPolicy Bypass -File ../scripts/start-php-backend.ps1",
     "beforeBuildCommand": "",
-    "devUrl": "http://localhost:8080",
+    "devUrl": "http://127.0.0.1:8765",
     "frontendDist": "../placeholder"
   },
   "app": {

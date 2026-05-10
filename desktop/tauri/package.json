@@ -1,0 +1,11 @@
+{
+  "name": "bonotes-desktop-tauri",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "backend:start": "powershell -ExecutionPolicy Bypass -File ./scripts/start-php-backend.ps1",
+    "backend:stop": "powershell -ExecutionPolicy Bypass -File ./scripts/stop-php-backend.ps1",
+    "desktop:dev": "npm run backend:start && npx tauri dev",
+    "desktop:dev:stop": "npm run backend:stop"
+  }
+}
