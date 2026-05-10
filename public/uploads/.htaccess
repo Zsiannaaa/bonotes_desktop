@@ -1,0 +1,5 @@
+# Only serve image files from this directory — block PHP execution
+Options -Indexes
+<FilesMatch "\.php$">
+    Deny from all
+</FilesMatch>

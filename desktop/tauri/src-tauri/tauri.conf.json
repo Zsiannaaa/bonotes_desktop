@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "BoNotes Desktop",
+  "version": "0.1.0",
+  "identifier": "com.bonotes.desktop",
+  "build": {
+    "beforeDevCommand": "",
+    "beforeBuildCommand": "",
+    "devUrl": "http://localhost:8080",
+    "frontendDist": "../placeholder"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "BoNotes",
+        "width": 1200,
+        "height": 800,
+        "resizable": true
+      }
+    ]
+  }
+}

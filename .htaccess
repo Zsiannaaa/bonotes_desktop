@@ -1,0 +1,13 @@
+# Root .htaccess — Protect sensitive directories
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct access to app/, config/, database/, views/
+    RewriteRule ^(app|config|database|views)/ - [F,L]
+
+    # Redirect all requests to public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

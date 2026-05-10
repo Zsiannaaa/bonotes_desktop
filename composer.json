@@ -1,0 +1,16 @@
+{
+    "name": "bonotes/bonotes",
+    "description": "BoNotes: A Web-Based Notes Management System — demonstrates PHP CRUD and MySQL foreign key rules",
+    "type": "project",
+    "require": {
+        "php": ">=8.0",
+        "flightphp/core": "^3.0",
+        "erusev/parsedown": "^1.8"
+    },
+    "autoload": {
+        "classmap": [
+            "app/models/",
+            "app/controllers/"
+        ]
+    }
+}
