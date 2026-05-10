@@ -2,6 +2,7 @@ $ErrorActionPreference = "SilentlyContinue"
 
 $runtimeDir = Join-Path (Resolve-Path (Join-Path $PSScriptRoot "..")).Path "runtime"
 $pidFile = Join-Path $runtimeDir "php-server.pid"
+$statusFile = Join-Path $runtimeDir "startup-status.json"
 
 if (-not (Test-Path $pidFile)) {
     Write-Host "No backend PID file found."
@@ -14,4 +15,7 @@ if ($pidValue) {
 }
 
 Remove-Item $pidFile -Force
+if (Test-Path $statusFile) {
+    Remove-Item $statusFile -Force
+}
 Write-Host "Backend stopped."

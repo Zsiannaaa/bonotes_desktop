@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "identifier": "com.bonotes.desktop",
   "build": {
-    "beforeDevCommand": "powershell -ExecutionPolicy Bypass -File ../scripts/start-php-backend.ps1",
+    "beforeDevCommand": "powershell -ExecutionPolicy Bypass -File ../scripts/start-php-backend.ps1 -HostName 127.0.0.1 -Port 8765 -MaxAttempts 80 -SleepMs 250",
     "beforeBuildCommand": "",
     "devUrl": "http://127.0.0.1:8765",
     "frontendDist": "../placeholder"
@@ -13,8 +13,11 @@
     "windows": [
       {
         "title": "BoNotes",
+        "center": true,
         "width": 1200,
         "height": 800,
+        "minWidth": 980,
+        "minHeight": 680,
         "resizable": true
       }
     ]

@@ -8,11 +8,13 @@ The web app remains source-of-truth while Tauri wraps it.
 2. Waits for health check at `/api/health`.
 3. Opens Tauri window at `http://127.0.0.1:8765`.
 4. Provides stop script for local backend process cleanup.
+5. Writes startup diagnostics to `runtime/startup-status.json`.
 
 ## Files
 - `scripts/start-php-backend.ps1` start + health check + PID file
 - `scripts/stop-php-backend.ps1` stop by PID file
 - `runtime/php-server.pid` process tracking
+- `runtime/startup-status.json` startup state diagnostics
 - `src-tauri/tauri.conf.json` Tauri dev URL wiring
 
 ## Dev prerequisites
@@ -37,3 +39,4 @@ npm run backend:stop
 ## Notes
 - This is intentionally incremental and reversible.
 - Later phases can replace `php -S` with a packaged runtime strategy.
+- Start script timeout is configurable (`-MaxAttempts`, `-SleepMs`).
