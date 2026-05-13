@@ -5,7 +5,8 @@
   "scripts": {
     "backend:start": "powershell -ExecutionPolicy Bypass -File ./scripts/start-php-backend.ps1",
     "backend:stop": "powershell -ExecutionPolicy Bypass -File ./scripts/stop-php-backend.ps1",
-    "desktop:dev": "npm run backend:start && npx tauri dev",
+    "desktop:dev": "npm run backend:start && cmd /c npx tauri dev",
+    "desktop:build": "npm run backend:start && cmd /c npx tauri build",
     "desktop:dev:stop": "npm run backend:stop"
   }
 }

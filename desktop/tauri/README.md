@@ -15,12 +15,22 @@ The web app remains source-of-truth while Tauri wraps it.
 - `scripts/stop-php-backend.ps1` stop by PID file
 - `runtime/php-server.pid` process tracking
 - `runtime/startup-status.json` startup state diagnostics
-- `src-tauri/tauri.conf.json` Tauri dev URL wiring
+- `runtime-shell/index.html` build fallback shell
+- `src-tauri/Cargo.toml` native Rust desktop crate
+- `src-tauri/src/main.rs` app bootstrap
+- `src-tauri/tauri.conf.json` Tauri dev/build wiring
 
-## Dev prerequisites
-- PHP CLI available in PATH (`php -v` should work)
-- Node.js installed
-- Tauri CLI available (`npx tauri -V`)
+## Dev prerequisites (Windows)
+- PHP CLI available in PATH (`php -v`)
+- Node.js installed (`node -v`)
+- Rust toolchain (`rustc -V`, `cargo -V`)
+- Visual Studio C++ Build Tools (Desktop development with C++)
+
+Install Rust:
+
+```powershell
+winget install Rustlang.Rustup
+```
 
 ## Commands
 Run from `desktop/tauri`:
@@ -28,6 +38,12 @@ Run from `desktop/tauri`:
 ```bash
 npm run backend:start
 npm run desktop:dev
+```
+
+Build first Windows installer/exe artifact:
+
+```bash
+npm run desktop:build
 ```
 
 Stop backend:
@@ -38,5 +54,5 @@ npm run backend:stop
 
 ## Notes
 - This is intentionally incremental and reversible.
-- Later phases can replace `php -S` with a packaged runtime strategy.
 - Start script timeout is configurable (`-MaxAttempts`, `-SleepMs`).
+- Later phases can replace `php -S` with a packaged runtime strategy.
